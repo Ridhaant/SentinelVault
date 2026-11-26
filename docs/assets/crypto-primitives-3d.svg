@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 440" width="100%" height="100%" role="img" aria-label="SentinelVault 3D Isometric Cryptographic Primitives and Shamir Finite Field Internals">
+  <defs>
+    <linearGradient id="svBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050816" />
+      <stop offset="50%" stop-color="#111029" />
+      <stop offset="100%" stop-color="#060814" />
+    </linearGradient>
+    <pattern id="svGrid" width="52" height="30" patternUnits="userSpaceOnUse">
+      <path d="M 26 0 L 52 15 L 26 30 L 0 15 Z" fill="none" stroke="#1e293b" stroke-width="0.65" stroke-opacity="0.55" />
+    </pattern>
+    <style>
+      @keyframes svUp { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-6px); } }
+      @keyframes svDown { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(6px); } }
+      @keyframes svFlow { to { stroke-dashoffset: -44; } }
+      .sv-a { animation: svUp 4.5s ease-in-out infinite; }
+      .sv-b { animation: svDown 5.2s ease-in-out infinite; }
+      .sv-line { stroke-dasharray: 6 5; animation: svFlow 1.6s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="440" rx="18" fill="url(#svBg)" />
+  <rect width="1200" height="440" rx="18" fill="url(#svGrid)" />
+  <rect x="1" y="1" width="1198" height="438" rx="17" fill="none" stroke="#312e81" stroke-width="1.5" />
+
+  <text x="44" y="42" fill="#a78bfa" font-family="Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="1.5">AES-256-GCM AEAD · PBKDF2 600K · BIP-39/44 · LAGRANGE GF(257) ANALYSIS</text>
+  <text x="44" y="72" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="24" font-weight="800">3D Cryptographic Internals &amp; Finite-Field Verification Boundary</text>
+
+  <path d="M 294,230 L 334,230 M 594,230 L 634,230 M 894,230 L 934,230" fill="none" stroke="#8b5cf6" stroke-width="2.5" class="sv-line" />
+
+  <!-- Pillar 1: PBKDF2 + AES-GCM -->
+  <g transform="translate(44, 114)">
+    <g class="sv-a">
+      <rect x="0" y="0" width="250" height="278" rx="14" fill="#0f1429" stroke="#38bdf8" stroke-opacity="0.7" />
+      <g transform="translate(125, 64)">
+        <polygon points="0,-24 40,-3 0,18 -40,-3" fill="#38bdf8" />
+        <polygon points="-40,-3 0,18 0,40 -40,19" fill="#0369a1" />
+        <polygon points="40,-3 0,18 0,40 40,19" fill="#075985" />
+        <text x="0" y="0" text-anchor="middle" fill="#082f49" font-family="Consolas, monospace" font-size="10" font-weight="800">AES-GCM</text>
+      </g>
+      <text x="125" y="136" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="14.5" font-weight="800">1. PBKDF2 + AEAD Vault</text>
+      <text x="16" y="164" fill="#7dd3fc" font-family="Consolas, monospace" font-size="11">600,000 SHA-256 rounds</text>
+      <text x="16" y="186" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• Fresh 96-bit OS CSPRNG nonce</text>
+      <text x="16" y="206" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• Binds AAD context to tag</text>
+      <text x="16" y="226" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• 1-bit tamper rejects decryption</text>
+      <text x="125" y="258" text-anchor="middle" fill="#64748b" font-family="Consolas, monospace" font-size="10">TestAESVault: 5/5 pass</text>
+    </g>
+  </g>
+
+  <!-- Pillar 2: Argon2id + TOTP + JWT -->
+  <g transform="translate(334, 114)">
+    <g class="sv-b">
+      <rect x="0" y="0" width="260" height="278" rx="14" fill="#0f1429" stroke="#34d399" stroke-opacity="0.7" />
+      <g transform="translate(130, 64)">
+        <polygon points="0,-24 40,-3 0,18 -40,-3" fill="#34d399" />
+        <polygon points="-40,-3 0,18 0,40 -40,19" fill="#047857" />
+        <polygon points="40,-3 0,18 0,40 40,19" fill="#065f46" />
+        <text x="0" y="0" text-anchor="middle" fill="#022c22" font-family="Consolas, monospace" font-size="10" font-weight="800">AUTH 2FA</text>
+      </g>
+      <text x="130" y="136" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="14.5" font-weight="800">2. Argon2id + TOTP + JWT</text>
+      <text x="18" y="164" fill="#6ee7b7" font-family="Consolas, monospace" font-size="11">RFC 6238 + hmac.compare_digest</text>
+      <text x="18" y="186" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• Replay guard + 8 backup codes</text>
+      <text x="18" y="206" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• JWT blocklist revocation store</text>
+      <text x="18" y="226" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• SHA-256 linked JSONL audit</text>
+      <text x="130" y="258" text-anchor="middle" fill="#64748b" font-family="Consolas, monospace" font-size="10">Auth+Audit: 14/14 pass</text>
+    </g>
+  </g>
+
+  <!-- Pillar 3: BIP-39/44 + ECDH -->
+  <g transform="translate(634, 114)">
+    <g class="sv-a">
+      <rect x="0" y="0" width="260" height="278" rx="14" fill="#0f1429" stroke="#a78bfa" stroke-opacity="0.7" />
+      <g transform="translate(130, 64)">
+        <polygon points="0,-24 40,-3 0,18 -40,-3" fill="#a78bfa" />
+        <polygon points="-40,-3 0,18 0,40 -40,19" fill="#6d28d9" />
+        <polygon points="40,-3 0,18 0,40 40,19" fill="#5b21b6" />
+        <text x="0" y="0" text-anchor="middle" fill="#2e1065" font-family="Consolas, monospace" font-size="10" font-weight="800">BIP-39/44</text>
+      </g>
+      <text x="130" y="136" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="14.5" font-weight="800">3. HD Wallet &amp; EIP-55</text>
+      <text x="18" y="164" fill="#ddd6fe" font-family="Consolas, monospace" font-size="11">m/44'/60'/0'/0/{idx}</text>
+      <text x="18" y="186" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• 12/24-word mnemonic derivation</text>
+      <text x="18" y="206" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• AEAD encrypted passphrase wrap</text>
+      <text x="18" y="226" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11.5">• ECDH P-256 key agreement</text>
+      <text x="130" y="258" text-anchor="middle" fill="#64748b" font-family="Consolas, monospace" font-size="10">TestCryptoWallet: 10/10 pass</text>
+    </g>
+  </g>
+
+  <!-- Pillar 4: Honest GF(257) Shamir Note -->
+  <g transform="translate(934, 114)">
+    <g class="sv-b">
+      <rect x="0" y="0" width="222" height="278" rx="14" fill="#1b1124" stroke="#f59e0b" stroke-opacity="0.75" />
+      <g transform="translate(111, 64)">
+        <polygon points="0,-24 40,-3 0,18 -40,-3" fill="#fbbf24" />
+        <polygon points="-40,-3 0,18 0,40 -40,19" fill="#b45309" />
+        <polygon points="40,-3 0,18 0,40 40,19" fill="#92400e" />
+        <text x="0" y="0" text-anchor="middle" fill="#451a03" font-family="Consolas, monospace" font-size="10" font-weight="800">GF(257)</text>
+      </g>
+      <text x="111" y="136" text-anchor="middle" fill="#f8fafc" font-family="Segoe UI, sans-serif" font-size="14.5" font-weight="800">4. Shamir Quorum Math</text>
+      <text x="16" y="164" fill="#fde68a" font-family="Consolas, monospace" font-size="11">Lagrange eval at x = 0</text>
+      <text x="16" y="186" fill="#94a3b8" font-family="Segoe UI, sans-serif" font-size="11">• Degree m-1 poly over PRIME=257</text>
+      <text x="16" y="206" fill="#fcd34d" font-family="Segoe UI, sans-serif" font-size="11">• Verified boundary condition:</text>
+      <text x="16" y="224" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11">  residue 256 in bytearray() throws</text>
+      <text x="16" y="240" fill="#cbd5e1" font-family="Segoe UI, sans-serif" font-size="11">  until migrated to GF(2^8) bytes</text>
+      <text x="111" y="262" text-anchor="middle" fill="#fbbf24" font-family="Consolas, monospace" font-size="10">Documented test_2of5_wrong</text>
+    </g>
+  </g>
+</svg>

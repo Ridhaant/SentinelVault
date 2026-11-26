@@ -64,6 +64,21 @@ Captured directly from `sentinel_dashboard.py` running locally with Chromium Pla
   <img src="docs/assets/security-architecture-3d.svg" alt="SentinelVault 3D Isometric Security Pipeline" width="100%" />
 </p>
 
+## 3D Cryptographic Internals &amp; Finite-Field Analysis
+
+<p align="center">
+  <img src="docs/assets/crypto-primitives-3d.svg" alt="SentinelVault 3D AEAD, Argon2id, BIP-39 and GF(257) Shamir Internals" width="100%" />
+</p>
+
+### Skills Applied &amp; Engineering Learnings
+
+| Skill Area | Implemented Techniques &amp; Modules | Key Engineering &amp; Interview Takeaways |
+| :--- | :--- | :--- |
+| **Authenticated Encryption** | `AES256GCMVault` with `600,000`-iteration PBKDF2-HMAC-SHA256, CSPRNG 96-bit nonces &amp; AAD context binding (`sentinel_vault.py`) | Binding associated authenticated data (AAD) prevents ciphertext transplant attacks across contexts, while AEAD fails closed on any 1-bit ciphertext tampering. |
+| **Identity, 2FA &amp; Tokens** | `Argon2id` password hashing, `RFC 6238` TOTP with replay prevention &amp; 8 backup codes, HS256/RS256 JWT + revocations (`enterprise_auth.py`) | Using constant-time comparisons (`hmac.compare_digest`), CSRF tokens, brute-force lockouts, and token blocklists closes common session hijacking vectors. |
+| **Threshold Cryptography &amp; HD Wallets** | BIP-39 mnemonics, BIP-44 (`m/44'/60'/0'/0/...`) keys, ECDH P-256, Shamir `m-of-n` Lagrange interpolation over `PRIME = 257` | **Honest Trade-Off Exposed by Tests:** Evaluating polynomials modulo `p=257` occasionally produces residue `256`, which overflows `bytearray.append()` (`0..255`) — demonstrating why production byte-wise Shamir systems use `GF(2^8)` arithmetic instead of prime modulus `257`. |
+| **Immutable Auditing &amp; DevSecOps** | SHA-256 hash-linked JSONL chain (`verify_chain()`), entropy analyzer, pre-commit regex secret scanner (`secrets_audit.py`), 8-view Plotly Dash UI | Hash-chaining audit entries turns append-only logs into tamper-evident ledgers where mutating any historical record breaks verification downstream. |
+
 ### Subsystem Capabilities (Verified in Source)
 - **Authenticated Encryption & Key Exchange (`sentinel_vault.py`, 1,506 lines):** `AES256GCMVault` with PBKDF2-HMAC-SHA256, `CryptoWalletEngine` supporting 12/24-word BIP-39 mnemonics, BIP-44 (`m/44'/60'/0'/0/...`) derivation, EIP-55 address validation, and ECDH P-256 key agreement.
 - **Enterprise Auth & Session Hygiene (`enterprise_auth.py`, 1,478 lines):** Argon2id password hashing, RFC 6238 TOTP 2FA with replay guards and 8 single-use backup codes, HS256/RS256 JWT issuance/revocation lists, RBAC, and CSRF protections.
@@ -82,7 +97,7 @@ SentinelVault/
 ├── test_sentinel.py        # 41-test pytest suite covering audit, passwords, AES-GCM, TOTP, JWT, wallets, Shamir & threats (319 lines)
 ├── requirements.txt        # cryptography, argon2-cffi, pyotp, PyJWT, dash, dash-bootstrap-components, plotly
 └── docs/
-    ├── assets/             # Animated 3D isometric SVGs (sentinel-3d-hero.svg, security-architecture-3d.svg)
+    ├── assets/             # Animated 3D isometric SVGs (sentinel-3d-hero.svg, security-architecture-3d.svg, crypto-primitives-3d.svg)
     └── screenshots/        # 4 live Playwright UI screenshots of sentinel_dashboard.py
 ```
 
