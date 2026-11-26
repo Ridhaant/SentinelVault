@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 460" width="100%" role="img" aria-label="SentinelVault 3D isometric zero-trust cybersecurity platform hero">
+  <defs>
+    <radialGradient id="svBg" cx="68%" cy="46%" r="68%">
+      <stop offset="0%" stop-color="#142347" /><stop offset="55%" stop-color="#0b1328" /><stop offset="100%" stop-color="#050814" />
+    </radialGradient>
+    <filter id="svGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5" result="b" /><feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+    <clipPath id="svClip"><rect width="1200" height="460" rx="18" /></clipPath>
+    <style>
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+      @keyframes lev { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-8px);} }
+      .l1 { animation: lev 5s ease-in-out infinite; }
+      .l2 { animation: lev 5s ease-in-out infinite 0.45s; }
+    </style>
+  </defs>
+  <g clip-path="url(#svClip)">
+    <rect width="1200" height="460" fill="url(#svBg)" />
+    <g stroke="#3b82f6" stroke-opacity="0.08" stroke-width="1">
+      <path d="M0 365 L1200 365 M0 405 L1200 405 M160 460 L460 330 M440 460 L600 330 M760 460 L780 330 M1020 460 L960 330" />
+    </g>
+
+    <g transform="translate(54, 52)">
+      <rect x="0" y="0" width="340" height="28" rx="14" fill="#172554" stroke="#60a5fa" stroke-opacity="0.5" />
+      <circle cx="16" cy="14" r="4.5" fill="#60a5fa"><animate attributeName="opacity" values="1;0.3;1" dur="1.6s" repeatCount="indefinite" /></circle>
+      <text x="30" y="18.5" fill="#bfdbfe" font-size="11.5" font-weight="700" letter-spacing="1.4" class="mono">SELF-HOSTED ZERO-TRUST SECURITY SUITE</text>
+
+      <text x="0" y="84" fill="#ffffff" font-size="44" font-weight="800" letter-spacing="-1.1" class="sans">SentinelVault</text>
+      <text x="0" y="120" fill="#60a5fa" font-size="18.5" font-weight="600" class="sans">AEAD Crypto · RFC 6238 Auth · Shamir Threshold · Hash-Chained Audit</text>
+      <text x="0" y="150" fill="#cbd5e1" font-size="13.5" class="sans">
+        <tspan x="0" dy="0">3,890+ LOC security toolkit spanning AES-256-GCM, Argon2id, JWT,</tspan>
+        <tspan x="0" dy="20">BIP-39/32/44 HD wallets, CI secret auditing, and an 8-view Plotly Dash UI.</tspan>
+      </text>
+
+      <g transform="translate(0, 200)">
+        <rect x="0" y="0" width="154" height="62" rx="10" fill="#111d38" stroke="#3b82f6" stroke-opacity="0.45" />
+        <text x="14" y="29" fill="#60a5fa" font-size="22" font-weight="800" class="mono">AES-256</text>
+        <text x="14" y="48" fill="#bfdbfe" font-size="11.5" class="sans">GCM AEAD + AAD</text>
+
+        <rect x="166" y="0" width="146" height="62" rx="10" fill="#181230" stroke="#a855f7" stroke-opacity="0.45" />
+        <text x="180" y="29" fill="#c084fc" font-size="22" font-weight="800" class="mono">m-of-n</text>
+        <text x="180" y="48" fill="#e9d5ff" font-size="11.5" class="sans">Shamir Secret Split</text>
+
+        <rect x="324" y="0" width="152" height="62" rx="10" fill="#0d2522" stroke="#10b981" stroke-opacity="0.45" />
+        <text x="338" y="29" fill="#34d399" font-size="22" font-weight="800" class="mono">SHA-256</text>
+        <text x="338" y="48" fill="#a7f3d0" font-size="11.5" class="sans">Tamper-Evident Chain</text>
+      </g>
+
+      <g transform="translate(0, 290)" class="mono" font-size="11.5" font-weight="600">
+        <rect x="0" y="0" width="104" height="26" rx="6" fill="#162244" stroke="#60a5fa" stroke-opacity="0.35" /><text x="12" y="17" fill="#93c5fd">Argon2id</text>
+        <rect x="114" y="0" width="110" height="26" rx="6" fill="#231438" stroke="#a855f7" stroke-opacity="0.35" /><text x="126" y="17" fill="#d8b4fe">TOTP 2FA</text>
+        <rect x="234" y="0" width="112" height="26" rx="6" fill="#0d261f" stroke="#10b981" stroke-opacity="0.35" /><text x="246" y="17" fill="#6ee7b7">BIP-39/44</text>
+        <rect x="356" y="0" width="120" height="26" rx="6" fill="#291713" stroke="#f97316" stroke-opacity="0.35" /><text x="368" y="17" fill="#fdba74">8-View Dash</text>
+      </g>
+    </g>
+
+    <g stroke="#60a5fa" stroke-width="2" stroke-dasharray="5 5" opacity="0.6">
+      <line x1="855" y1="128" x2="855" y2="335" />
+    </g>
+
+    <g transform="translate(855, 315)"><g class="l2">
+      <polygon points="-155,0 0,76 0,96 -155,20" fill="#065f46" /><polygon points="0,76 155,0 155,20 0,96" fill="#064e3b" />
+      <polygon points="0,-76 155,0 0,76 -155,0" fill="#10b981" stroke="#a7f3d0" stroke-width="1.5" />
+      <g transform="matrix(0.866,0.433,-0.866,0.433,-3,2)"><text x="-76" y="4" fill="#fff" font-size="13.5" font-weight="800" class="mono">AUDIT CHAIN + CVE</text></g>
+    </g></g>
+
+    <g transform="translate(855, 224)"><g class="l1">
+      <polygon points="-140,0 0,68 0,86 -140,18" fill="#6b21a8" /><polygon points="0,68 140,0 140,18 0,86" fill="#3b0764" />
+      <polygon points="0,-68 140,0 0,68 -140,0" fill="#8b5cf6" stroke="#e9d5ff" stroke-width="1.5" />
+      <g transform="matrix(0.866,0.433,-0.866,0.433,-3,2)"><text x="-74" y="4" fill="#fff" font-size="13.5" font-weight="800" class="mono">AEAD + SHAMIR + HD</text></g>
+    </g></g>
+
+    <g transform="translate(855, 134)"><g class="l2">
+      <polygon points="-125,0 0,62 0,80 -125,18" fill="#1d4ed8" /><polygon points="0,62 125,0 125,18 0,80" fill="#1e3a8a" />
+      <polygon points="0,-62 125,0 0,62 -125,0" fill="#3b82f6" stroke="#dbeafe" stroke-width="1.7" />
+      <g transform="matrix(0.866,0.433,-0.866,0.433,-3,2)"><text x="-66" y="4" fill="#fff" font-size="13.5" font-weight="800" class="mono">TOTP + RBAC + JWT</text></g>
+    </g></g>
+
+    <circle r="4.8" fill="#60a5fa" filter="url(#svGlow)"><animateMotion dur="2.3s" repeatCount="indefinite" path="M855,128 L855,335" /></circle>
+
+    <rect x="0" y="426" width="1200" height="34" fill="#03060f" fill-opacity="0.92" />
+    <text x="54" y="447" fill="#93c5fd" font-size="11" class="mono">github.com/Ridhaant/SentinelVault  ·  sentinel_vault.py (1,506L) · enterprise_auth.py (1,478L) · sentinel_dashboard.py</text>
+  </g>
+</svg>

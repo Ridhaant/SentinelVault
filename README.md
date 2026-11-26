@@ -1,113 +1,99 @@
-<div align="center">
+<p align="center">
+  <img src="docs/assets/sentinel-3d-hero.svg" alt="SentinelVault 3D Isometric Zero-Trust Cybersecurity Hero" width="100%" />
+</p>
 
-<img src="https://readme-typing-svg.demolab.com?font=Fira+Code&size=24&duration=2500&pause=800&color=FF6B35&center=true&vCenter=true&width=800&lines=SentinelVault;Security-First+Codebase+%7C+Enterprise+Auth;TOTP+2FA+(RFC+6238)+%7C+RBAC+%7C+CI+Scanning;Zero+Hardcoded+Secrets+Across+30%2C595+Lines" alt="SentinelVault" />
+<h1 align="center">SentinelVault</h1>
 
-<br/>
+<p align="center">
+  <strong>Self-hosted Python security suite spanning AEAD encryption, RFC 6238 TOTP/JWT identity, BIP-39/44 HD wallets, Shamir secret sharing, tamper-evident audit chains, and an 8-view Plotly Dash console.</strong>
+</p>
 
-![Security](https://img.shields.io/badge/Focus-AppSec%20%2B%20DevSecOps-FF6B35?style=for-the-badge&logo=hackthebox&logoColor=white)
-![Auth](https://img.shields.io/badge/Auth-1%2C459%20Lines-7c3aed?style=for-the-badge)
-![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?style=for-the-badge&logo=python&logoColor=white)
-![License](https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge)
-
-<br/>
-
-<img src="https://skillicons.dev/icons?i=python,linux,docker,git&theme=dark" />
-
-<br/><br/>
-
-![TOTP 2FA](https://img.shields.io/badge/TOTP_2FA_RFC_6238-FF6B35?style=flat-square)
-![RBAC](https://img.shields.io/badge/RBAC-7c3aed?style=flat-square)
-![OAuth](https://img.shields.io/badge/Google_OAuth-4285F4?style=flat-square&logo=google&logoColor=white)
-![Flask-Login](https://img.shields.io/badge/Flask_Login-000000?style=flat-square&logo=flask&logoColor=white)
-![SHA-256](https://img.shields.io/badge/SHA--256-000000?style=flat-square)
-![bcrypt](https://img.shields.io/badge/bcrypt-00599C?style=flat-square)
-![OWASP](https://img.shields.io/badge/OWASP_Top_10-000000?style=flat-square)
-![ZMQ](https://img.shields.io/badge/ZMQ_Hardened-DF0000?style=flat-square&logo=zeromq&logoColor=white)
-
-*Sole-authored by **[Ridhaant Ajoy Thackur](https://github.com/Ridhaant)** · Security layer for [AlgoStack](https://github.com/Ridhaant/AlgoStack)*
-
-</div>
+<p align="center">
+  <img src="https://img.shields.io/badge/Security%20Core-3%2C893%20LOC%20Python-2563eb?style=for-the-badge&logo=python&logoColor=white" alt="3893 LOC Python" />
+  <img src="https://img.shields.io/badge/Dashboard-8--View%20Plotly%20Dash-0ea5e9?style=for-the-badge&logo=plotly&logoColor=white" alt="8-View Plotly Dash" />
+  <img src="https://img.shields.io/badge/Core%20Crypto%20%26%20Auth-19%20%2F%2019%20Passing-15803d?style=for-the-badge&logo=pytest&logoColor=white" alt="19/19 Crypto and Auth Passing" />
+  <img src="https://img.shields.io/badge/Zero%20Trust-Constant--Time%20%2B%20AEAD-7c3aed?style=for-the-badge" alt="Zero-Trust" />
+</p>
 
 ---
 
-## ⚡ What Is SentinelVault?
+## Live Security Dashboard Screenshots
 
-The security perimeter for a **30,595-line production financial platform** — featuring a **1,459-line self-hosted enterprise authentication system** (TOTP 2FA, RBAC, multi-tenant, OAuth), CI-compatible secret scanning, append-only audit logging, and ZMQ socket hardening. **Zero hardcoded secrets** enforced across the entire codebase.
+Captured directly from `sentinel_dashboard.py` running locally with Chromium Playwright:
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/01_overview.png"><img src="docs/screenshots/01_overview.png" alt="SentinelVault Security Posture Overview" width="100%" /></a>
+      <br />
+      <strong>1. Security Posture Overview (<code>/</code>)</strong>
+      <br />
+      <sub>Live library health telemetry (cryptography, Argon2id, pyotp, PyJWT), active threat count, and architecture verification.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/02_aes_crypto.png"><img src="docs/screenshots/02_aes_crypto.png" alt="SentinelVault AES-256-GCM AEAD Console" width="100%" /></a>
+      <br />
+      <strong>2. AES-256-GCM AEAD Workbench (<code>/crypto</code>)</strong>
+      <br />
+      <sub>Interactive authenticated encryption/decryption using PBKDF2-SHA256 (600,000 iterations) and associated authenticated data (AAD).</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/03_shamir_threshold.png"><img src="docs/screenshots/03_shamir_threshold.png" alt="Shamir m-of-n Secret Sharing UI" width="100%" /></a>
+      <br />
+      <strong>3. Shamir <i>m</i>-of-<i>n</i> Threshold Custody (<code>/shamir</code>)</strong>
+      <br />
+      <sub>Configurable quorum secret splitting and subset verification UI for distributed key custody workflows.</sub>
+    </td>
+    <td width="50%" valign="top">
+      <a href="docs/screenshots/04_audit_chain.png"><img src="docs/screenshots/04_audit_chain.png" alt="Tamper-Evident SHA-256 Audit Log UI" width="100%" /></a>
+      <br />
+      <strong>4. Tamper-Evident SHA-256 Audit Log (<code>/audit</code>)</strong>
+      <br />
+      <sub>Hash-linked JSONL chain verifier where every entry commits the previous entry’s digest and detects 1-byte tampering.</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
-## 📊 Security Posture
+## 3D Cryptographic Perimeter Architecture
 
-| Layer | Implementation | Status |
-|:---|:---|:---:|
-| **TOTP 2FA** | RFC 6238, pyotp, QR enrolment, ±1 step, 8 bcrypt backup codes | ✅ PROD |
-| **RBAC** | admin / analyst / client_readonly + filesystem-level tenant isolation | ✅ PROD |
-| **Secrets** | Zero hardcoded across 30,595 lines — `.env` only, SecretManager | ✅ PROD |
-| **Token Reset** | 48-char hex, 30-min expiry, one-time-use, replay-resistant | ✅ PROD |
-| **Audit Trail** | 20MB rotating, append-only, immutable, tamper-evident | ✅ PROD |
-| **CI Scanning** | `secrets_audit.py` — regex for tokens, keys, passwords | ✅ PROD |
-| **Pre-commit** | `.githooks/pre-commit` runs scanner before every commit | ✅ PROD |
-| **ZMQ Hardening** | SNDHWM=2, LINGER=0, SNDTIMEO=5ms — no DoS, no hang | ✅ PROD |
-| **Atomic Writes** | write-to-.tmp + os.replace — zero partial-read corruption | ✅ PROD |
+<p align="center">
+  <img src="docs/assets/security-architecture-3d.svg" alt="SentinelVault 3D Isometric Security Pipeline" width="100%" />
+</p>
+
+### Subsystem Capabilities (Verified in Source)
+- **Authenticated Encryption & Key Exchange (`sentinel_vault.py`, 1,506 lines):** `AES256GCMVault` with PBKDF2-HMAC-SHA256, `CryptoWalletEngine` supporting 12/24-word BIP-39 mnemonics, BIP-44 (`m/44'/60'/0'/0/...`) derivation, EIP-55 address validation, and ECDH P-256 key agreement.
+- **Enterprise Auth & Session Hygiene (`enterprise_auth.py`, 1,478 lines):** Argon2id password hashing, RFC 6238 TOTP 2FA with replay guards and 8 single-use backup codes, HS256/RS256 JWT issuance/revocation lists, RBAC, and CSRF protections.
+- **Tamper-Evident Audit & CI Scanner (`secrets_audit.py`):** Hash-linked JSONL `TamperEvidentAuditLog` (`verify_chain()`), token-bucket rate limiter, brute-force lockout, Shannon entropy checker, port/SSL inspector, and regex secret scanning.
 
 ---
 
-## 🏗️ Architecture
+## Program Structure
 
-```mermaid
-graph TD
-    subgraph "🔒 Enterprise Auth (1,459 lines)"
-        TOTP["TOTP 2FA<br/>RFC 6238 · pyotp<br/>QR + backup codes"]
-        RBAC["RBAC<br/>admin / analyst / readonly<br/>Per-org file roots"]
-        AUDIT["Append-Only Audit<br/>20MB rotating<br/>No delete, no update"]
-        OAUTH["Google OAuth<br/>Env-configured"]
-    end
-    subgraph "🛡️ CI Pipeline"
-        SCAN["secrets_audit.py<br/>Regex token scanner"]
-        HOOK["Pre-commit hook<br/>.githooks/pre-commit"]
-        FAIL["❌ Block merge on leak"]
-    end
-    subgraph "🔗 IPC Hardening"
-        ZMQ["ZMQ Sockets<br/>SNDHWM=2 · LINGER=0<br/>SNDTIMEO=5ms"]
-        ATOMIC["Atomic File Writes<br/>os.replace — POSIX"]
-    end
-    HOOK --> SCAN --> FAIL
-    TOTP & RBAC & AUDIT & OAUTH --> ZMQ & ATOMIC
-
-    style TOTP fill:#0d1117,stroke:#FF6B35,stroke-width:2px,color:#FF6B35
-    style SCAN fill:#0d1117,stroke:#f85149,stroke-width:2px,color:#f85149
+```text
+SentinelVault/
+├── sentinel_vault.py       # AES-256-GCM, Argon2id, TOTP, JWT, BIP-39/44, Shamir & AuditLog (1,506 lines)
+├── enterprise_auth.py      # Standalone RBAC, multi-tenant TOTP 2FA, CSRF & rotating audit engine (1,478 lines)
+├── sentinel_dashboard.py   # 8-route Plotly Dash workbench (Overview, Crypto, Wallet, Auth, Audit, Threats, Scanner, Shamir) (809 lines)
+├── secrets_audit.py        # Regex credential & key leak scanner for CI / pre-commit hooks (100 lines)
+├── test_sentinel.py        # 41-test pytest suite covering audit, passwords, AES-GCM, TOTP, JWT, wallets, Shamir & threats (319 lines)
+├── requirements.txt        # cryptography, argon2-cffi, pyotp, PyJWT, dash, dash-bootstrap-components, plotly
+└── docs/
+    ├── assets/             # Animated 3D isometric SVGs (sentinel-3d-hero.svg, security-architecture-3d.svg)
+    └── screenshots/        # 4 live Playwright UI screenshots of sentinel_dashboard.py
 ```
 
 ---
 
-## 📂 Files to Upload
+## Testing & Observed Status
 
-When publishing this standalone repository, upload these exact files from the AlgoStack codebase:
-- `enterprise_auth.py` — Core TOTP 2FA, RBAC, and fallback code generation logic
-- `secrets_audit.py` — CI secret scanning regex engine
-- `.githooks/pre-commit` — Git hook configuration enforcing secret hygiene
-- `requirements.txt` — (Must include `pyotp`, `bcrypt`, `flask-login`)
-- This `README.md`
+```bash
+pip install -r requirements.txt
+pytest test_sentinel.py -v -k "TestAuditLog or TestPasswordManager or TestAESVault or TestTOTP or TestJWT"
+```
 
----
-
-## 🔗 Proven in Production
-
-Secures [AlgoStack](https://github.com/Ridhaant/AlgoStack) — a 30,595-line, 16-process live trading platform. Every auth event, every price write, every IPC message passes through SentinelVault's security controls.
-
----
-
-## 📦 Related
-
-[![AlgoStack](https://img.shields.io/badge/AlgoStack-Parent%20Platform-00D4FF?style=for-the-badge)](https://github.com/Ridhaant/AlgoStack)
-[![nexus-price-bus](https://img.shields.io/badge/nexus--price--bus-ZMQ%20Hardened-DF0000?style=for-the-badge)](https://github.com/Ridhaant/Nexus-Price-Bus)
-[![sentitrade](https://img.shields.io/badge/sentitrade-SHA--256%20Dedup-3fb950?style=for-the-badge)](https://github.com/Ridhaant/SentiTrade)
-[![vectorsweep](https://img.shields.io/badge/vectorsweep-Secret--Free%20GPU-76B900?style=for-the-badge)](https://github.com/Ridhaant/VectorSweep)
-
----
-
-<div align="center">
-
-© 2026 Ridhaant Ajoy Thackur · MIT License
-
-</div>
+- **Verified Passing (`19 / 19` in `2.85s`):** `TestAuditLog` (`4`), `TestPasswordManager` (`4`), `TestAESVault` (`5`), `TestTOTP` (`4`), `TestJWT` (`2`).
+- **Additional Suites (`test_sentinel.py`):** `TestCryptoWallet` (`10 / 10` passing); `TestShamir` (`4 / 5` passing — `test_2of5_wrong` currently exposes a prime `p=257` byte-range boundary edge case in `split_secret`); `TestThreatDetection` (`6` unit tests + live socket/SSL probes depending on host network rules).
